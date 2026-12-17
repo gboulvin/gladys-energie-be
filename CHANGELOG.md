@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - Dynamic price device: current hourly price per kWh (from the Belgian day-ahead spot price and the user's contract formula), cheap-hour indicator, today's lowest, highest and average prices.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template's demonstration devices, weather driver, scene trigger, action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-energie-be/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-energie-be/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-energie-be/releases/tag/v1.1.0
