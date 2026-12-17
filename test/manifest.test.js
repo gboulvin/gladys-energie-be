@@ -30,7 +30,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = ['test_prices'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -62,6 +62,7 @@ test('every manifest action has a registered handler', () => {
     ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
     ...REGISTRY_LEVEL_ACTIONS,
   ]);
+  assert.ok(manifest.actions.length > 0);
   for (const action of manifest.actions ?? []) {
     assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
   }
@@ -200,5 +201,33 @@ test('field placeholders are multi-language objects', () => {
   for (const field of withPlaceholder) {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
+  }
+});
+
+test('the integration is Belgium-only, cloud-only, and every text is in 4 languages', () => {
+  assert.deepEqual(manifest.countries, ['BE']);
+  assert.deepEqual(manifest.transports, ['cloud']);
+  assert.ok(isAtLeast(minGladysVersion(), [5, 3, 0]), 'countries requires >= 5.3.0');
+  const visit = (node, path) => {
+    if (Array.isArray(node)) return node.forEach((n, i) => visit(n, `${path}[${i}]`));
+    if (node && typeof node === 'object') {
+      if ('en' in node) {
+        for (const lang of ['en', 'fr', 'de', 'es']) {
+          assert.ok(node[lang], `${path}.${lang} is missing`);
+        }
+        return;
+      }
+      for (const [k, v] of Object.entries(node)) visit(v, `${path}.${k}`);
+    }
+  };
+  for (const field of [
+    'description',
+    'config_schema',
+    'actions',
+    'scene_triggers',
+    'scene_actions',
+    'widgets',
+  ]) {
+    visit(manifest[field], field);
   }
 });
