@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Energie.be integration, created from the Gladys JavaScript template.
+- Dynamic price device: current hourly price per kWh (from the Belgian day-ahead spot price and the user's contract formula), cheap-hour indicator, today's lowest, highest and average prices.
+- Scene triggers `price_cheap` and `prices_updated`, scene actions `refresh_prices` and `find_cheapest_window`, and the `price_status` dashboard widget.
+- Configuration fields for the contract formula, and a "Test the price service" button.
+- Manifest and documentation in English, French, German and Spanish; Belgium-only (`countries`), cloud transport.
+
+### Removed
+
+- The template's demonstration devices, weather driver, scene trigger, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-energie-be/commits/main
