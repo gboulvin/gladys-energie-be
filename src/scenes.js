@@ -27,7 +27,8 @@ export const SCENE_ACTIONS = {
     if (!window) {
       return { found: false, start_hour: -1, average_price: 0, starts_in_hours: -1 };
     }
-    const startsInHours = Math.max(0, Math.round((window.start * 1000 - Date.now()) / 3_600_000));
+    // ceil: a slot starting at the next full hour is "in 1 h" whatever the minute.
+    const startsInHours = Math.max(0, Math.ceil((window.start * 1000 - Date.now()) / 3_600_000));
     return {
       found: true,
       start_hour: Number(
